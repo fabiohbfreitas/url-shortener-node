@@ -18,29 +18,29 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
-    "format:check": "oxfmt --check",
-    "db:reset": "rm -f data/urls.db"
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
-    "@fastify/cookie": "^11.0.2",
-    "@fastify/cors": "^11.2.0",
-    "@fastify/swagger": "^9.7.0",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/swagger": "^9.10.0",
     "@fastify/swagger-ui": "^5.2.6",
-    "@scalar/fastify-api-reference": "^1.53.1",
-    "evlog": "^2.14.0",
-    "fastify": "^5.8.5",
-    "fastify-zod-openapi": "^5.6.1",
-    "mongodb": "^7.2.0",
-    "nanoid": "^5.1.11",
-    "zod": "^4.3.6"
+    "@scalar/fastify-api-reference": "^1.89.0",
+    "evlog": "^2.41.0",
+    "fastify": "^5.12.10",
+    "fastify-zod-openapi": "^5.7.0",
+    "mongodb": "^7.10.1",
+    "nanoid": "^5.1.16",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
+    "@types/node": "^25.9.13",
     "oxfmt": "^0.47.0",
-    "oxlint": "^1.62.0",
-    "tsx": "^4.21.0",
+    "oxlint": "^1.100.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vitest": "^4.0.0-beta.18"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=24"

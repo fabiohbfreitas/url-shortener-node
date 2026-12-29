@@ -10,7 +10,17 @@ const createShortLinkSchema = {
   summary: "Create a new short link",
   security: [{ cookieAuth: [] }],
   body: z.object({
-    url: z.string().url(),
+    url: z
+      .string()
+      .url()
+      .refine((value) => {
+        try {
+          const { protocol } = new URL(value);
+          return protocol === "http:" || protocol === "https:";
+        } catch {
+          return false;
+        }
+      }, "URL must use http or https protocol"),
   }),
   response: {
     201: z.object({
@@ -73,7 +83,7 @@ export const registerShortLinksRoutes = async (
       security: [{ cookieAuth: [] }],
       querystring: z.object({
         page: z.coerce.number().int().min(1).default(1),
-        limit: z.coerce.number().int().min(1).default(10),
+        limit: z.coerce.number().int().min(1).max(100).default(10),
       }),
       response: {
         200: z.object({

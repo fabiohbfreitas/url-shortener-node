@@ -1,5 +1,6 @@
 import fastifyCookie from "@fastify/cookie";
 import fastifyCors from "@fastify/cors";
+import fastifyHelmet from "@fastify/helmet";
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
 import scalarApiReference from "@scalar/fastify-api-reference";
@@ -37,6 +38,10 @@ export const buildApp = async (
   await app.register(evlog);
 
   await app.register(fastifyCookie);
+
+  await app.register(fastifyHelmet, {
+    contentSecurityPolicy: false,
+  });
 
   await app.register(fastifyCors, {
     origin: [config.frontendUrl],
@@ -94,12 +99,19 @@ export const buildApp = async (
     cookieSecure: config.cookieSecure,
     sameSite: config.sameSite,
     sessionExpiresIn: config.sessionExpiresIn,
+    sessionCookieDomain: config.sessionCookieDomain,
   });
   await registerHealthRoute(app, config.serviceName);
   await registerShortLinksRoutes(app, shortLinkService);
 
   app.setErrorHandler((error: any, _request, reply) => {
     const status = error.statusCode || error.status || 500;
+    const isProdInternalError = status >= 500 && config.nodeEnv === "production";
+    if (isProdInternalError) {
+      return reply.status(status).send({
+        message: "Internal server error",
+      });
+    }
     const parsed = parseError(error);
     return reply.status(status).send({
       message: parsed.message || error.message,

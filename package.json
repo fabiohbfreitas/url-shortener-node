@@ -9,6 +9,11 @@
   ],
   "scripts": {
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
-    "build": "pnpm -r run build"
+    "build": "pnpm -r run build",
+    "test": "pnpm --filter @url-shortener/backend test",
+    "lint": "pnpm -r run lint",
+    "format:check": "pnpm -r run format:check",
+    "typecheck": "pnpm --filter @url-shortener/backend typecheck",
+    "verify": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run build"
   }
 }

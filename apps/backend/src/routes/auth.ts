@@ -75,8 +75,16 @@ const logoutSchema = {
 export const registerAuthRoutes = async (
   app: FastifyInstance,
   authService: AuthService,
-  config: { cookieSecure: boolean; sameSite: "strict" | "lax"; sessionExpiresIn: number },
+  config: {
+    cookieSecure: boolean;
+    sameSite: "strict" | "lax";
+    sessionExpiresIn: number;
+    sessionCookieDomain?: string;
+  },
 ): Promise<void> => {
+  const cookieDomainOption = config.sessionCookieDomain
+    ? { domain: config.sessionCookieDomain }
+    : {};
   app.withTypeProvider<FastifyZodOpenApiTypeProvider>().route({
     method: "POST",
     url: "/auth/login",
@@ -104,6 +112,7 @@ export const registerAuthRoutes = async (
           sameSite: config.sameSite,
           maxAge: config.sessionExpiresIn,
           path: "/",
+          ...cookieDomainOption,
         });
 
         return reply.status(200).send({ user });
@@ -135,7 +144,7 @@ export const registerAuthRoutes = async (
       const sessionId = request.cookies?.sessionId;
       if (sessionId) {
         await authService.logout(sessionId);
-        reply.clearCookie("sessionId");
+        reply.clearCookie("sessionId", { path: "/", ...cookieDomainOption });
       }
       return reply.status(200).send({ message: "Logged out successfully" });
     },
